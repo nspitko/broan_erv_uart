@@ -75,12 +75,13 @@ enum BroanCFMMode
 
 enum BroanFanMode
 {
-	Off = 0x01,
+	Off = 0x01, // STB
 	Ovr = 0x02,
 	Intermittent = 0x08,
 	Recirculate = 0x06,
 	Min = 0x09,
 	Max = 0x0a,
+	Auto = 0x10,
 	Smart = 0x11,
 	Manual = 0x0b,
 	Turbo = 0x0c,

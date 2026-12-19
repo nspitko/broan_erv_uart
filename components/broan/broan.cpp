@@ -381,6 +381,7 @@ void BroanComponent::parseBroanFields(const std::vector<uint8_t>& message)
 					case BroanFanMode::Humidity: strMode = "humidity"; break;
 					case BroanFanMode::Recirculate: strMode = "recirculate"; break;
 					case BroanFanMode::Smart: strMode = "smart"; break;
+					case BroanFanMode::Auto: strMode = "auto"; break;
 
 					default: strMode = "off"; break;
 				}

@@ -23,6 +23,8 @@ void BroanComponent::setFanMode( std::string mode )
 		value = BroanFanMode::Recirculate;
 	else if( mode == "smart" )
 		value = BroanFanMode::Smart;
+	else if( mode == "auto" )
+		value = BroanFanMode::Auto;
 	else
 		value = BroanFanMode::Off;
 

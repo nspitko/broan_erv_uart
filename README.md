@@ -35,12 +35,21 @@ Some rs485 trancevers have a jumper for the terminating resistor, some do not. I
 Also be aware some RS485 devices will label their pins A and B instead of D+ and D-. Somewhat confusingly, A is D- and B is D+
 
 ## Supported features
-* Setting fan mode (Standby, Min, Max, Intermittent, Turbo, Override, and Med, which is treated as manual control)
+* Setting fan mode
 * Setting fan speed in manual mode
 * Humidity control mode
 * Intake temperature
 * Filter life left
 * Fan CFM 
+
+### Fan modes
+* Min / Max / Turbo: Fixed speed at the configured values
+* Med: Runs at a controlled speed between min and max.
+* Intermittent: Runs the specified number of minutes per hour
+* Auto: Essentially intermittent mode, but instead of using a timer it varies based on the temperature (Runs less when very hot/cold)
+* Smart / Humidity: Require an external humidity input, and use that as part of their control sequence.
+* Override: Triggered by an external remote. (Don't set this directly in HA)
+
 
 More features will be added as time allows. I've documented many fields that aren't supported yet. If there's a specific feature you want prioritized, open an issue. This project is at a point where it "works for me" so I don't have a lot of guiding light on what else should be added without external input.
 
@@ -63,6 +72,11 @@ A: Not everything is actually exposed via the rs485 interface. I may need dumps 
 Q: What if I still want wall controls?
 
 A: You can use the aux remotes, those use the dry contact interface which is a hard override. The fan mode will indicate "ovr" (override) when these controls are used. This is how Broan bypasses the protocol limitation. Alternatively, look at something like the Sonoff NSPanel and control the device via Home Assistant instead.
+
+## I want to keep my wall remote
+* If you just want basic control, you may be able to use [This bluetooth control](https://github.com/CLARENNE-Q/ESPHomeAssitant-Venmar-Broan-ble) project.
+* If you want full control, [This proxy](https://github.com/mahmoudhamadeh/vanee-erv-proxy) will let you MITM the wall unit, though requires a more complex hardware setup.
+
 
 ### ESPhome yaml
 Add this to an existing config.

@@ -39,6 +39,7 @@ async def to_code(config):
                 "recirculate",
                 "smart",
 				"ovr",
+                "auto"
             ],
         )
         await cg.register_parented(s, config[CONF_BROAN_ID])
