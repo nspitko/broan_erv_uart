@@ -71,14 +71,14 @@ A: Not everything is actually exposed via the rs485 interface. I may need dumps 
 
 Q: What if I still want wall controls?
 
-A: You can use the aux remotes, those use the dry contact interface which is a hard override. The fan mode will indicate "ovr" (override) when these controls are used. This is how Broan bypasses the protocol limitation. Alternatively, look at something like the Sonoff NSPanel and control the device via Home Assistant instead.
+A: You can use the aux remotes, those use the dry contact interface which is a hard override. The fan mode will indicate "ovr" (override) when these controls are used. This is how Broan bypasses the protocol limitation. Alternatively, if you are using a VTTOUCHW wall remote already, the projects below may work better for your needs.
 
-## I want to keep my wall remote
+### I want to keep my VTTOUCHW wall remote
 * If you just want basic control, you may be able to use [This bluetooth control](https://github.com/CLARENNE-Q/ESPHomeAssitant-Venmar-Broan-ble) project.
 * If you want full control, [This proxy](https://github.com/mahmoudhamadeh/vanee-erv-proxy) will let you MITM the wall unit, though requires a more complex hardware setup.
 
 
-### ESPhome yaml
+## ESPhome yaml
 Add this to an existing config.
 ```
 external_components:
